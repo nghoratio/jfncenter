@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="JFN Center — Centre de Formation. Formations professionnelles certifiantes aux métiers du numérique et au management. Agréé MINEFOP."/>
+  <title>JFN Center — Centre de Formation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="jfn.css"/>
+
+  <style>
+  /* ============================================================
+     CENTRE DE FORMATION — styles spécifiques
+     Hérite de jfn.css (variables, reset, typo, boutons, nav, footer, sr)
+     Sections retirées vs portail :
+       — Chiffres clés globaux (30+ startups, 500+ apprenants…)
+       — CTA "Retour au portail" / double navigation portail
+       — Témoignages généraux (déjà sur portail)
+       — Section partenaires globale
+  ============================================================ */
+
+  body { padding-top: 108px; }
+  @media (max-width: 768px) { body { padding-top: 78px; } }
+
+  /* ── HERO FORMATION ────────────────────────────────────────── */
+  .hero-form {
+      /* Dégradé + image de fond */
+    background: linear-gradient(
+        135deg, /* angle diagonal symétrique */
+        rgba(20, 20, 20, 0.95) 0%,
+        rgba(20, 20, 20, 0.7) 30%,
+        rgba(20, 20, 20, 0.4) 60%,
+        transparent 100%
+    ), url('assets/formation2.jpeg');
+    background-size: cover;
+    background-position: top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0 72px;
+    min-height: calc(100vh - 108px);
+    position: relative; overflow: hidden;
+    padding: 80px 0 0;
+  }
+  .hero-form-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(231,201,139,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(231,201,139,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  /* Lumière accent côté gauche — distingue visuellement du hero incubation */
+  .hero-form-glow {
+    position: absolute;
+    bottom: -80px; left: -60px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(160,30,34,0.13) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-form-glow-2 {
+    position: absolute;
+    top: -60px; right: 10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(231,201,139,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Fil d'Ariane */
+  .breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; color: rgba(255,255,255,0.4);
+    margin-bottom: 32px;
+    position: relative; z-index: 1;
+  }
+  .breadcrumb a {
+    color: rgba(255,255,255,0.55);
+    transition: color var(--transition);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .breadcrumb a:hover { color: var(--cream); }
+  .breadcrumb a i { font-size: var(--icon-xs); }
+  .breadcrumb i.sep { font-size: 8px; color: rgba(255,255,255,0.25); }
+
+  .hero-form-inner {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    padding-bottom: 72px;
+  }
+
+  .pole-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red);
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: #fff; margin-bottom: 22px;
+  }
+  .pole-badge i { font-size: var(--icon-xs); }
+
+  .hero-form h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 900; line-height: 1.08;
+    letter-spacing: -0.04em; color: #fff; margin-bottom: 22px;
+  }
+  .hero-form h1 em { font-style: italic; color: var(--cream); }
+
+  .hero-form .hero-desc {
+    font-size: 1rem; color: rgba(255,255,255,0.62);
+    max-width: 460px; margin-bottom: 36px; line-height: 1.85;
+  }
+  .hero-form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Panneau droite — grille de badges de formations */
+  .hero-form-visual { display: flex; flex-direction: column; gap: 10px; }
+  .hfv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hfv-badge {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(231,201,139,0.14);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex; align-items: center; gap: 12px;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    cursor: default;
+  }
+  .hfv-badge:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(231,201,139,0.28);
+    transform: translateY(-2px);
+  }
+  .hfv-badge i { font-size: var(--icon-md); color: var(--cream); flex-shrink: 0; }
+  .hfv-badge span {
+    font-family: var(--font-head); font-size: 0.75rem;
+    font-weight: 700; color: #fff;
+    letter-spacing: -0.02em; line-height: 1.3;
+  }
+  .hfv-badge.full { grid-column: span 2; }
+
+  /* Barre rouge sous le hero */
+  .hero-form-bar {
+    background: var(--red); padding: 14px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    position: relative; z-index: 1;
+  }
+  .hfb-inner {
+    display: flex; justify-content: center; align-items: center;
+    gap: 0; flex-wrap: wrap;
+  }
+  .hfb-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 28px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: rgba(255,255,255,0.9); white-space: nowrap;
+  }
+  .hfb-item:last-child { border-right: none; }
+  .hfb-item i { font-size: var(--icon-xs); color: var(--cream); }
+
+  /* ── CATALOGUE DES FORMATIONS ──────────────────────────────── */
+  .catalogue { padding: var(--section-py) 0; background: var(--bg); }
+
+  /* Filtres */
+  .catalogue-filters {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 40px;
+  }
+  .filter-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    font-family: var(--font-body);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-3);
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .filter-btn i { font-size: var(--icon-xs); }
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: var(--red); color: #fff;
+    border-color: var(--red);
+  }
+
+  .catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .cours-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+  .cours-card:hover {
+    border-color: var(--red);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* En-tête colorée de la carte */
+  .cours-head {
+    padding: 28px 26px 22px;
+    position: relative; overflow: hidden;
+  }
+  .ch-tech    { background: var(--nav-bg); }
+  .ch-mgmt    { background: #1D3A6E; }
+  .ch-digital { background: #0E4D4D; }
+  .ch-finance { background: #2D1B69; }
+  .ch-rh      { background: #4D2600; }
+  .ch-lang    { background: #1A3A1A; }
+
+  .cours-head-num {
+    position: absolute; top: 10px; right: 14px;
+    font-family: var(--font-head);
+    font-size: 4rem; font-weight: 900;
+    color: rgba(255,255,255,0.05);
+    line-height: 1; letter-spacing: -0.04em;
+    pointer-events: none;
+  }
+  .cours-head-icon {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .cours-head-icon i { font-size: var(--icon-md); color: #fff; }
+  .cours-head h3 {
+    font-family: var(--font-head);
+    font-size: 0.92rem; font-weight: 800;
+    color: #fff; margin-bottom: 8px;
+    letter-spacing: -0.03em; line-height: 1.2;
+  }
+  .cours-head p { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+  /* Corps de la carte */
+  .cours-body {
+    padding: 22px 26px 26px;
+    flex: 1; display: flex; flex-direction: column;
+    background: var(--bg-card);
+  }
+  .cours-meta {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .cours-meta-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .cours-meta-item i { font-size: var(--icon-xs); color: var(--red); }
+  .cours-modules {
+    display: flex; flex-direction: column; gap: 6px;
+    flex: 1; margin-bottom: 20px;
+  }
+  .cours-modules li {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 0.84rem; color: var(--text-2); line-height: 1.5;
+  }
+  .cours-modules li i { font-size: var(--icon-xs); color: var(--red); margin-top: 4px; flex-shrink: 0; }
+  .cours-footer {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding-top: 16px; border-top: 1px solid var(--border);
+  }
+  .cours-level {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 10px; border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--text-3);
+  }
+  .cours-level i { font-size: var(--icon-xs); }
+  .level-init  { border-color: rgba(160,30,34,0.3); color: var(--red); background: rgba(160,30,34,0.06); }
+  .level-inter { border-color: rgba(29,58,110,0.3); color: #1D3A6E; background: rgba(29,58,110,0.06); }
+  .level-avance{ border-color: rgba(45,27,105,0.3); color: #2D1B69; background: rgba(45,27,105,0.06); }
+  [data-theme="dark"] .level-inter { color: #7BA7F5; border-color: rgba(123,167,245,0.3); background: rgba(123,167,245,0.06); }
+  [data-theme="dark"] .level-avance{ color: #A78BFA; border-color: rgba(167,139,250,0.3); background: rgba(167,139,250,0.06); }
+
+  /* ── APPROCHE PÉDAGOGIQUE ──────────────────────────────────── */
+  .pedagogy { padding: var(--section-py) 0; background: var(--bg-alt); }
+  .pedagogy-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .pedagogy-visual { position: relative; }
+  .pedagogy-img-wrap {
+    border-radius: var(--radius-lg); overflow: hidden;
+    background: url('assets/2.png') center/cover no-repeat;
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .pedagogy-img-placeholder {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 14px;
+    color: rgba(255,255,255,0.15);
+  }
+  .pedagogy-img-placeholder i { font-size: var(--icon-xl); }
+  .pedagogy-img-placeholder span {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  /* Pastille flottante en-haut droite */
+  .pedagogy-float {
+    position: absolute; top: -16px; right: -16px;
+    background: var(--red); color: #fff;
+    border-radius: var(--radius);
+    padding: 16px 20px; text-align: center;
+    box-shadow: 0 12px 32px rgba(160,30,34,0.3);
+  }
+  .pedagogy-float strong {
+    display: block; font-family: var(--font-head);
+    font-size: 1.6rem; font-weight: 900;
+    line-height: 1; letter-spacing: -0.04em;
+  }
+  .pedagogy-float span {
+    display: block; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    opacity: 0.82; margin-top: 4px;
+  }
+
+  /* Valeurs pédagogiques */
+  .pedagogy-vals { display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
+  .pval-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 18px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .pval-item:hover { border-color: var(--red); transform: translateX(4px); }
+  .pval-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(160,30,34,0.08);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background var(--transition);
+  }
+  .pval-item:hover .pval-icon { background: rgba(160,30,34,0.14); }
+  .pval-icon i { font-size: var(--icon-md); color: var(--red); }
+  .pval-text h5 {
+    font-family: var(--font-head);
+    font-size: 0.82rem; font-weight: 700;
+    color: var(--text-1); margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+  .pval-text p { font-size: 0.84rem; color: var(--text-3); line-height: 1.6; }
+
+  /* ── CERTIFICATIONS ────────────────────────────────────────── */
+  .certifs { padding: var(--section-py) 0; background: var(--bg); }
+  .certifs-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px; align-items: start;
+  }
+
+  /* Panneau gauche — présentation */
+  .certif-intro p {
+    font-size: 0.975rem; color: var(--text-2);
+    line-height: 1.85; margin-bottom: 18px;
+  }
+  .certif-badges {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px;
+  }
+  .certif-badge {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-2);
+    transition: border-color var(--transition);
+  }
+  .certif-badge i { font-size: var(--icon-sm); color: var(--red); }
+  .certif-badge:hover { border-color: var(--red); }
+
+  /* Grille de certifications */
+  .certif-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .certif-card {
+    background: var(--nav-bg);
+    border: 1px solid rgba(231,201,139,0.12);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .certif-card:hover {
+    border-color: rgba(231,201,139,0.3);
+    transform: translateY(-3px);
+  }
+  .certif-card-icon {
+    width: 38px; height: 38px;
+    background: rgba(231,201,139,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .certif-card-icon i { font-size: var(--icon-md); color: var(--cream); }
+  .certif-card h4 {
+    font-family: var(--font-head);
+    font-size: 0.8rem; font-weight: 800;
+    color: #fff; margin-bottom: 6px;
+    letter-spacing: -0.02em; line-height: 1.3;
+  }
+  .certif-card p { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.55; }
+  .certif-card-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 12px;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--cream); opacity: 0.7;
+  }
+  .certif-card-tag i { font-size: var(--icon-xs); }
+
+  /* ── FORMATEURS ────────────────────────────────────────────── */
+  .formateurs { padding: var(--section-py) 0; background: var(--bg-alt); }
+  .formateurs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .formateur-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+  .formateur-card:hover {
+    border-color: var(--red);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+  .formateur-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head);
+    font-size: 1.4rem; font-weight: 900; color: #fff;
+    margin: 0 auto 16px;
+  }
+  .fa-av-a { background: var(--nav-bg); }
+  .fa-av-b { background: var(--red); }
+  .fa-av-c { background: #1D3A6E; }
+  .fa-av-d { background: #0E4D4D; }
+  .formateur-card h4 {
+    font-family: var(--font-head);
+    font-size: 0.82rem; font-weight: 700;
+    color: var(--text-1); margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+  .formateur-spec {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 10px;
+  }
+  .formateur-card p { font-size: 0.82rem; color: var(--text-3); line-height: 1.6; }
+
+  /* ── INSCRIPTION ───────────────────────────────────────────── */
+  .inscription { padding: var(--section-py) 0; background: var(--bg); }
+  .inscription-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  /* Infos pratiques à gauche */
+  .insc-info { }
+  .insc-info p {
+    font-size: 0.975rem; color: var(--text-2);
+    line-height: 1.85; margin-bottom: 28px;
+  }
+  .insc-details { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+  .insc-detail {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .insc-detail-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    background: rgba(160,30,34,0.08);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .insc-detail-icon i { font-size: var(--icon-md); color: var(--red); }
+  .insc-detail h5 {
+    font-family: var(--font-head);
+    font-size: 0.78rem; font-weight: 700;
+    color: var(--text-1); margin-bottom: 3px;
+    letter-spacing: -0.01em;
+  }
+  .insc-detail p { font-size: 0.84rem; color: var(--text-3); margin: 0; line-height: 1.5; }
+
+  /* Formulaire d'inscription à droite */
+  .insc-form-wrap {
+    background: var(--nav-bg);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    border: 1px solid rgba(231,201,139,0.12);
+    position: sticky; top: 120px;
+  }
+  .insc-form-wrap h3 {
+    font-family: var(--font-head);
+    font-size: 1rem; font-weight: 800;
+    color: #fff; margin-bottom: 6px;
+    letter-spacing: -0.03em;
+  }
+  .insc-form-wrap p.form-sub {
+    font-size: 0.85rem; color: rgba(255,255,255,0.5);
+    margin-bottom: 28px; line-height: 1.6;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6); margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 0.875rem; color: #fff;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.28); }
+  .form-group select { color: rgba(255,255,255,0.7); cursor: pointer; }
+  .form-group select option { background: var(--nav-bg); color: #fff; }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--cream);
+    box-shadow: 0 0 0 3px rgba(231,201,139,0.12);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-submit { width: 100%; justify-content: center; margin-top: 6px; }
+  .form-note {
+    text-align: center; font-size: 11px;
+    color: rgba(255,255,255,0.35); margin-top: 12px;
+    display: flex; align-items: center;
+    justify-content: center; gap: 6px;
+  }
+  .form-note i { font-size: var(--icon-xs); color: rgba(255,255,255,0.4); }
+
+  /* ── CTA FINAL FORMATION ───────────────────────────────────── */
+  /* Variante : fond anthracite au lieu du rouge
+     pour le distinguer du CTA du portail */
+  .cta-form-final {
+    background: var(--nav-bg);
+    padding: 88px 0;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-form-final::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(231,201,139,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(231,201,139,0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+  }
+  .cta-form-final::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--cream);
+  }
+  .cta-form-inner { position: relative; z-index: 1; }
+  .cta-form-inner h2 {
+    font-family: var(--font-head);
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 900; color: #fff;
+    margin-bottom: 16px;
+    letter-spacing: -0.04em; line-height: 1.1;
+  }
+  .cta-form-inner h2 em { font-style: italic; color: var(--cream); }
+  .cta-form-inner p {
+    color: rgba(255,255,255,0.65); font-size: 1rem;
+    max-width: 460px; margin: 0 auto 36px; line-height: 1.8;
+  }
+  .cta-form-btns {
+    display: flex; gap: 14px;
+    justify-content: center; flex-wrap: wrap;
+  }
+
+  /* ── RESPONSIVE ────────────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .hero-form-inner   { grid-template-columns: 1fr; padding-bottom: 52px; }
+    .hero-form-visual  { display: none; }
+    .catalogue-grid    { grid-template-columns: 1fr 1fr; }
+    .pedagogy-inner    { grid-template-columns: 1fr; gap: 48px; }
+    .certifs-inner     { grid-template-columns: 1fr; gap: 48px; }
+    .certif-grid       { grid-template-columns: 1fr 1fr; }
+    .formateurs-grid   { grid-template-columns: 1fr 1fr; }
+    .inscription-inner { grid-template-columns: 1fr; gap: 48px; }
+    .insc-form-wrap    { position: static; }
+  }
+  @media (max-width: 768px) {
+    .hero-form         { padding: 56px 0 0; }
+    .hero-form h1      { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+    .hero-form-actions { flex-direction: column; }
+    .hero-form-actions .btn { width: 100%; justify-content: center; }
+    .hfb-inner         { flex-direction: column; }
+    .hfb-item          { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); width: 100%; justify-content: center; }
+    .hfb-item:last-child { border-bottom: none; }
+    .catalogue-grid    { grid-template-columns: 1fr; }
+    .catalogue-filters { gap: 6px; }
+    .certif-grid       { grid-template-columns: 1fr; }
+    .formateurs-grid   { grid-template-columns: 1fr 1fr; }
+    .form-row          { grid-template-columns: 1fr; }
+    .pedagogy-float    { position: static; margin-top: 14px; display: inline-block; }
+    .cta-form-btns     { flex-direction: column; align-items: center; }
+    .cta-form-btns .btn { width: 100%; max-width: 320px; justify-content: center; }
+  }
+  @media (max-width: 480px) {
+    .formateurs-grid   { grid-template-columns: 1fr; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<header class="nav-header" id="navbar">
+  <div class="nav-top">
+    <div class="nav-top-inner">
+      <div class="nav-top-contact">
+        <a href="tel:+237242232210">
+          <i class="fa-solid fa-phone icon-nav"></i>
+          (+237) 242-232-210
+        </a>
+        <a href="mailto:info@jfncenter.com">
+          <i class="fa-solid fa-envelope icon-nav"></i>
+          info@jfncenter.com
+        </a>
+      </div>
+      <div class="nav-top-right">
+        <nav class="nav-socials">
+          <a href="https://linkedin.com/company/jfn-center" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://web.facebook.com/p/JFN-Center-100090157787774" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://twitter.com/jfn_center" target="_blank" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.youtube.com/@jfncenter9490" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-main">
+    <div class="nav-main-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.png" alt="JFN Center"/>
+        <div class="nav-logo-text">
+          <strong>JFN Center</strong>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Accueil</a>
+        <a href="#catalogue">Formations</a>
+        <a href="#pedagogy">Pédagogie</a>
+        <a href="#certifs">Certifications</a>
+        <a href="incubation.html">Incubation</a>
+      </nav>
+
+      <div class="nav-controls">
+        <nav class="nav-links">
+          <a href="#inscription" class="nav-cta">
+            S'inscrire
+            <i class="fa-solid fa-arrow-right icon-nav"></i>
+          </a>
+        </nav>
+        <button class="burger" id="burger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <nav>
+    <a href="index.html"       class="mob-link">Accueil</a>
+    <a href="#catalogue"       class="mob-link" value="formations">Formations</a>
+    <a href="#pedagogy"        class="mob-link">Pédagogie</a>
+    <a href="#certifs"         class="mob-link">Certifications</a>
+    <a href="incubation.html"  class="mob-link" value="incubation">Incubation</a>
+    <a href="#inscription"     class="mob-cta mob-link" value="accueil">S'inscrire</a>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============================================================
+     HERO FORMATION
+============================================================ -->
+<section class="hero-form" id="hero">
+  <div class="hero-form-pattern"></div>
+  <div class="hero-form-glow"></div>
+  <div class="hero-form-glow-2"></div>
+
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">
+        <i class="fa-solid fa-house"></i>
+        JFN Center
+      </a>
+      <i class="fa-solid fa-chevron-right sep"></i>
+      <span>Centre de Formation</span>
+    </div>
+
+    <div class="hero-form-inner">
+      <!-- Texte gauche -->
+      <div>
+        <!-- <div class="pole-badge">
+          <i class="fa-solid fa-graduation-cap icon-nav"></i>
+          Centre de Formation
+        </div> -->
+        <h1>
+            Formez-vous aux métiers qui <em>recrutent</em>
+        </h1>
+        <p class="hero-desc">
+            Développez les compétences numériques et entrepreneuriales les plus recherchées, avec des certifications reconnues. À Douala ou à distance, au rythme qui vous convient.
+        </p>
+        <div class="hero-form-actions">
+          <a href="#catalogue" class="btn btn-red">
+            <i class="fa-solid fa-list icon-nav"></i>
+            Découvrir les formations
+          </a>
+          <a href="#inscription" class="btn btn-ghost-white">
+            <i class="fa-solid fa-pen-to-square icon-nav"></i>
+            S'inscrire
+          </a>
+        </div>
+      </div>
+
+      <!-- Visuel droite — grille de domaines
+      <div class="hero-form-visual">
+        <div class="hfv-row">
+          <div class="hfv-badge">
+            <i class="fa-solid fa-laptop-code icon-ui"></i>
+            <span>Développement Web &amp; Mobile</span>
+          </div>
+          <div class="hfv-badge">
+            <i class="fa-solid fa-chart-line icon-ui"></i>
+            <span>Marketing Digital</span>
+          </div>
+        </div>
+        <div class="hfv-row">
+          <div class="hfv-badge">
+            <i class="fa-solid fa-shield-halved icon-ui"></i>
+            <span>Cybersécurité</span>
+          </div>
+          <div class="hfv-badge">
+            <i class="fa-solid fa-brain icon-ui"></i>
+            <span>Intelligence Artificielle</span>
+          </div>
+        </div>
+        <div class="hfv-row">
+          <div class="hfv-badge">
+            <i class="fa-solid fa-briefcase icon-ui"></i>
+            <span>Management &amp; Leadership</span>
+          </div>
+          <div class="hfv-badge">
+            <i class="fa-solid fa-coins icon-ui"></i>
+            <span>Finance &amp; Gestion</span>
+          </div>
+        </div>
+        <div class="hfv-row">
+          <div class="hfv-badge full">
+            <i class="fa-solid fa-certificate icon-ui"></i>
+            <span>Certifications reconnues — Agréé MINEFOP N° 000275</span>
+          </div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+
+  <!-- Barre de réassurance -->
+  <div class="hero-form-bar">
+    <div class="container">
+      <div class="hfb-inner">
+        <div class="hfb-item"><i class="fa-solid fa-certificate"></i> Agréé MINEFOP 2022</div>
+        <!-- <div class="hfb-item"><i class="fa-solid fa-graduation-cap"></i> 500+ apprenants formés</div> -->
+        <div class="hfb-item"><i class="fa-solid fa-wifi"></i> Présentiel &amp; En ligne</div>
+        <div class="hfb-item"><i class="fa-solid fa-award"></i> Certifications reconnues</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CATALOGUE DES FORMATIONS
+============================================================ -->
+<section class="catalogue" id="catalogue">
+  <div class="container">
+    <div class="section-hd sr">
+      <div class="eyebrow">Catalogue 2026</div>
+      <h2 class="section-title">Toutes nos <em>formations</em></h2>
+      <p class="section-sub">
+        Des parcours structurés, animés par des experts terrain,
+        pour maîtriser les compétences les plus recherchées.
+      </p>
+    </div>
+
+    <!-- Filtres
+    <div class="catalogue-filters sr">
+      <button class="filter-btn active">
+        <i class="fa-solid fa-border-all"></i>
+        Tous les domaines
+      </button>
+      <button class="filter-btn">
+        <i class="fa-solid fa-laptop-code"></i>
+        Technologies
+      </button>
+      <button class="filter-btn">
+        <i class="fa-solid fa-briefcase"></i>
+        Management
+      </button>
+      <button class="filter-btn">
+        <i class="fa-solid fa-chart-line"></i>
+        Marketing
+      </button>
+      <button class="filter-btn">
+        <i class="fa-solid fa-coins"></i>
+        Finance
+      </button>
+    </div> -->
+
+    <div class="catalogue-grid">
+
+      <!-- Développement Web -->
+      <div class="cours-card sr sr-d1">
+        <div class="cours-head ch-tech">
+          <div class="cours-head-num">01</div>
+          <div class="cours-head-icon"><i class="fa-solid fa-laptop-code icon-md"></i></div>
+          <h3>Développement Web &amp; Mobile</h3>
+          <p>Concevoir des architectures robustes et des applications métiers évolutives.</p>
+        </div>
+        <div class="cours-body">
+          <!-- <div class="cours-meta">
+            <div class="cours-meta-item"><i class="fa-solid fa-clock"></i> 120h</div>
+            <div class="cours-meta-item"><i class="fa-solid fa-calendar-days"></i> 3 mois</div>
+            <div class="cours-meta-item"><i class="fa-solid fa-wifi"></i> Hybride</div>
+          </div> -->
+          <ul class="cours-modules">
+            <li><i class="fa-solid fa-circle-dot"></i> Architecture de microservices et d'API</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Frontend (React/Angular) et Backend (Node.js/Java)</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Gestion de bases de données relationnelles et NoSQL</li>
+            <li><i class="fa-solid fa-circle-dot"></i> DevOps et CI/CD (Culture JFN)</li>
+          </ul>
+          <div class="cours-footer">
+            <!-- <span class="cours-level level-init"><i class="fa-solid fa-signal"></i> Débutant</span> -->
+            <a href="#inscription" class="btn btn-red btn-sm">
+              S'inscrire <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marketing Digital -->
+      <div class="cours-card sr sr-d2">
+        <div class="cours-head ch-digital">
+          <div class="cours-head-num">02</div>
+          <div class="cours-head-icon"><i class="fa-solid fa-chart-line icon-md"></i></div>
+          <h3>Cloud Computing &amp; DevOps</h3>
+          <p>Maîtriser les infrastructures Cloud (Google Cloud, AWS) pour l'entreprise.</p>
+        </div>
+        <div class="cours-body">
+          <!-- <div class="cours-meta">
+            <div class="cours-meta-item"><i class="fa-solid fa-clock"></i> 80h</div>
+            <div class="cours-meta-item"><i class="fa-solid fa-calendar-days"></i> 2 mois</div>
+            <div class="cours-meta-item"><i class="fa-solid fa-wifi"></i> Hybride</div>
+          </div> -->
+          <ul class="cours-modules">
+            <li><i class="fa-solid fa-circle-dot"></i> Administration de Google Cloud Platform (GCP)</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Conteneurisation (Docker et Kubernetes)</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Sécurité et automatisation des déploiements</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Monitoring et scalabilité des ressources</li>
+          </ul>
+          <div class="cours-footer">
+            <!-- <span class="cours-level level-init"><i class="fa-solid fa-signal"></i> Débutant</span> -->
+            <a href="#inscription" class="btn btn-red btn-sm">
+              S'inscrire <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Management -->
+      <div class="cours-card sr sr-d3">
+        <div class="cours-head ch-mgmt">
+          <div class="cours-head-num">03</div>
+          <div class="cours-head-icon"><i class="fa-solid fa-users-gear icon-md"></i></div>
+          <h3>Conception 3D &amp; Industrie 4.0</h3>
+          <p>Maîtriser la plateforme 3DEXPERIENCE pour le design industriel.</p>
+        </div>
+        <div class="cours-body">
+          <!-- <div class="cours-meta">
+            <div class="cours-meta-item"><i class="fa-solid fa-clock"></i> 60h</div>
+            <div class="cours-meta-item"><i class="fa-solid fa-calendar-days"></i> 6 semaines</div>
+            <div class="cours-meta-item"><i class="fa-solid fa-building"></i> Présentiel</div>
+          </div> -->
+          <ul class="cours-modules">
+            <li><i class="fa-solid fa-circle-dot"></i> Modélisation 3D avancée (CATIA/SOLIDWORKS)</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Simulation numérique et Jumeaux numériques</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Gestion du cycle de vie produit (PLM)</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Additif de fabrication (Impression 3D)</li>
+          </ul>
+          <div class="cours-footer">
+            <!-- <span class="cours-level level-inter"><i class="fa-solid fa-signal"></i> Intermédiaire</span> -->
+            <a href="#inscription" class="btn btn-red btn-sm">
+              S'inscrire <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cybersécurité -->
+      <div class="cours-card sr sr-d4">
+        <div class="cours-head ch-tech">
+          <div class="cours-head-num">04</div>
+          <div class="cours-head-icon"><i class="fa-solid fa-shield-halved icon-md"></i></div>
+          <h3>Cybersécurité Opérationnelle</h3>
+          <p>Anticiper les menaces et sécuriser les actifs critiques des organisations.</p>
+        </div>
+        <div class="cours-body">
+          <!-- <div class="cours-meta">
+            <div class="cours-meta-item"><i class="fa-solid fa-clock"></i> 100h</div>
+            <div class="cours-meta-item"><i class="fa-solid fa-calendar-days"></i> 2,5 mois</div>
+            <div class="cours-meta-item"><i class="fa-solid fa-wifi"></i> Hybride</div>
+          </div> -->
+          <ul class="cours-modules">
+            <li><i class="fa-solid fa-circle-dot"></i> Système de sécurité périmétrique et durcissement</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Analyse de vulnérabilités et SOC</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Gouvernance et conformité (Audit sécurité)</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Cryptographie et protection des données</li>
+          </ul>
+          <div class="cours-footer">
+            <!-- <span class="cours-level level-inter"><i class="fa-solid fa-signal"></i> Intermédiaire</span> -->
+            <a href="#inscription" class="btn btn-red btn-sm">
+              S'inscrire <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finance -->
+      <div class="cours-card sr sr-d5">
+        <div class="cours-head ch-finance">
+          <div class="cours-head-num">05</div>
+          <div class="cours-head-icon"><i class="fa-solid fa-coins icon-md"></i></div>
+          <h3>Collaboratif IoT &amp; Robotique</h3>
+          <p>Connecter les objets et automatiser les lignes de production.</p>
+        </div>
+        <div class="cours-body">
+          <!-- <div class="cours-meta">
+            <div class="cours-meta-item"><i class="fa-solid fa-clock"></i> 70h</div>
+            <div class="cours-meta-item"><i class="fa-solid fa-calendar-days"></i> 2 mois</div>
+            <div class="cours-meta-item"><i class="fa-solid fa-building"></i> Présentiel</div>
+          </div> -->
+          <ul class="cours-modules">
+            <li><i class="fa-solid fa-circle-dot"></i> Programmation de systèmes embarqués</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Protocoles de communication IoT (MQTT, LoRa)</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Manipulation de cobots (robots collaborateurs)</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Maintenance prédictive industrielle</li>
+          </ul>
+          <div class="cours-footer">
+            <!-- <span class="cours-level level-init"><i class="fa-solid fa-signal"></i> Débutant</span> -->
+            <a href="#inscription" class="btn btn-red btn-sm">
+              S'inscrire <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- IA & Data -->
+      <div class="cours-card sr sr-d6">
+        <div class="cours-head ch-rh">
+          <div class="cours-head-num">06</div>
+          <div class="cours-head-icon"><i class="fa-solid fa-brain icon-md"></i></div>
+          <h3>Ingénierie des données et intelligence artificielle</h3>
+          <p>Transformer les données industrielles en leviers de décision.</p>
+        </div>
+        <div class="cours-body">
+          <!-- <div class="cours-meta">
+            <div class="cours-meta-item"><i class="fa-solid fa-clock"></i> 110h</div>
+            <div class="cours-meta-item"><i class="fa-solid fa-calendar-days"></i> 3 mois</div>
+            <div class="cours-meta-item"><i class="fa-solid fa-wifi"></i> Hybride</div>
+          </div> -->
+          <ul class="cours-modules">
+            <li><i class="fa-solid fa-circle-dot"></i> Ingénierie des données (Big Data)</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Application de l'apprentissage automatique et de l'apprentissage profond</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Visualisation de données complexes</li>
+            <li><i class="fa-solid fa-circle-dot"></i> Éthique et gouvernance de l'IA</li>
+          </ul>
+          <div class="cours-footer">
+            <!-- <span class="cours-level level-avance"><i class="fa-solid fa-signal"></i> Avancé</span> -->
+            <a href="#inscription" class="btn btn-red btn-sm ">
+              S'inscrire <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     APPROCHE PÉDAGOGIQUE
+============================================================ -->
+<section class="pedagogy" id="pedagogy">
+  <div class="container">
+    <div class="pedagogy-inner">
+
+      <!-- Visuel gauche -->
+      <div class="pedagogy-visual sr left">
+        <div class="pedagogy-img-wrap">
+          <div class="pedagogy-img-placeholder">
+            <!-- <i class="fa-solid fa-chalkboard-user icon-xl"></i>
+            <span>Salle de formation — Douala</span> -->
+          </div>
+        </div>
+        <div class="pedagogy-float">
+          <strong>100%</strong>
+          <span>Pratique</span>
+        </div>
+      </div>
+
+      <!-- Texte droite -->
+      <div class="sr right">
+        <!-- <div class="eyebrow">Notre approche</div> -->
+        <h2 class="section-title">Une pédagogie qui vous prépare au <em>terrain</em></h2>
+        <p style="margin-top:18px; font-size:0.975rem; color:var(--text-2); line-height:1.85;">
+            Nos formations sont conçues avec des professionnels en activité pour que vous soyez opérationnel dès la fin du parcours. Théorie utile, cas pratiques africains et projets concrets.
+        </p>
+
+        <div class="pedagogy-vals">
+          <div class="pval-item">
+            <div class="pval-icon"><i class="fa-solid fa-hammer icon-md"></i></div>
+            <div class="pval-text">
+              <h5>Apprentissage par la pratique</h5>
+              <p>70% du temps est consacré à des exercices, ateliers et projets réels.</p>
+            </div>
+          </div>
+          <div class="pval-item">
+            <div class="pval-icon"><i class="fa-solid fa-person-chalkboard icon-md"></i></div>
+            <div class="pval-text">
+              <h5>Formateurs experts terrain</h5>
+              <p>Des professionnels en activité, pas uniquement des théoriciens.</p>
+            </div>
+          </div>
+          <div class="pval-item">
+            <div class="pval-icon"><i class="fa-solid fa-users icon-md"></i></div>
+            <div class="pval-text">
+              <h5>Groupes réduits</h5>
+              <p>Pas plus de 20 apprenants par session pour un suivi personnalisé.</p>
+            </div>
+          </div>
+          <div class="pval-item">
+            <div class="pval-icon"><i class="fa-solid fa-headset icon-md"></i></div>
+            <div class="pval-text">
+              <h5>Suivi post-formation</h5>
+              <p>Accompagnement à l'insertion professionnelle pendant 6 mois.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CERTIFICATIONS
+============================================================ -->
+<section class="certifs" id="certifs">
+  <div class="container">
+    <div class="certifs-inner">
+
+      <!-- Gauche -->
+      <div class="certif-intro sr left">
+        <div class="eyebrow">Certifications</div>
+        <h2 class="section-title">Des diplômes <em>reconnus</em> et valorisés</h2>
+        <p style="margin-top:18px">
+          Toutes nos formations aboutissent à une certification officielle,
+          agréée par le <strong>MINEFOP (Ministère de l'Emploi et de la Formation
+          Professionnelle du Cameroun)</strong>.
+        </p>
+        <p>
+          Certaines formations donnent également accès à des certifications
+          internationales partenaires, valorisables sur le <strong>marché africain
+          et mondial</strong>.
+        </p>
+        <div class="certif-badges">
+          <div class="certif-badge">
+            <i class="fa-solid fa-certificate"></i>
+            Agréé MINEFOP
+          </div>
+          <div class="certif-badge">
+            <i class="fa-solid fa-globe"></i>
+            Certifications internationales
+          </div>
+          <!-- <div class="certif-badge">
+            <i class="fa-solid fa-building-columns"></i>
+            Partenaire E4IMPACT
+          </div> -->
+        </div>
+      </div>
+
+      <!-- Droite — grille certifications -->
+      <div class="certif-grid sr right">
+        <div class="certif-card sr-d1">
+          <div class="certif-card-icon"><i class="fa-solid fa-laptop-code icon-md"></i></div>
+          <h4>Certificat Développeur Web</h4>
+          <!-- <p>Reconnu par le MINEFOP et les entreprises tech de la région.</p> -->
+          <!-- <div class="certif-card-tag"><i class="fa-solid fa-circle-check"></i> Agrément N° 000275</div> -->
+        </div>
+        <div class="certif-card sr-d2">
+          <div class="certif-card-icon"><i class="fa-solid fa-chart-pie icon-md"></i></div>
+          <h4>Certificat Marketing Digital</h4>
+          <!-- <p>Complété par une certification Google Analytics optionnelle.</p> -->
+          <!-- <div class="certif-card-tag"><i class="fa-solid fa-circle-check"></i> Agrément N° 000275</div> -->
+        </div>
+        <div class="certif-card sr-d3">
+          <div class="certif-card-icon"><i class="fa-solid fa-users-gear icon-md"></i></div>
+          <h4>Certificat Management</h4>
+          <!-- <p>Co-signé avec E4IMPACT — Université Catholique de Milan.</p> -->
+          <!-- <div class="certif-card-tag"><i class="fa-solid fa-circle-check"></i> E4IMPACT — Milan</div> -->
+        </div>
+        <div class="certif-card sr-d4">
+          <div class="certif-card-icon"><i class="fa-solid fa-shield-halved icon-md"></i></div>
+          <h4>Certificat Cybersécurité</h4>
+          <!-- <p>Préparation aux certifications CompTIA Security+ incluse.</p> -->
+          <!-- <div class="certif-card-tag"><i class="fa-solid fa-circle-check"></i> CompTIA aligné</div> -->
+        </div>
+        <div class="certif-card sr-d5">
+          <div class="certif-card-icon"><i class="fa-solid fa-coins icon-md"></i></div>
+          <h4>Certificat Finance &amp; Gestion</h4>
+          <!-- <p>Reconnu par les chambres de commerce camerounaises.</p> -->
+          <!-- <div class="certif-card-tag"><i class="fa-solid fa-circle-check"></i> Agrément N° 000275</div> -->
+        </div>
+        <div class="certif-card sr-d6">
+          <div class="certif-card-icon"><i class="fa-solid fa-brain icon-md"></i></div>
+          <h4>Certificat IA &amp; Data Science</h4>
+          <!-- <p>Basé sur le référentiel international Data Science Council.</p> -->
+          <!-- <div class="certif-card-tag"><i class="fa-solid fa-circle-check"></i> DSCA aligné</div> -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FORMATEURS
+============================================================ -->
+<section class="formateurs" id="formateurs">
+  <div class="container">
+    <div class="section-hd centered sr">
+      <!-- <div class="eyebrow centered">Nos formateurs</div> -->
+      <h2 class="section-title">Des experts <em>de terrain</em></h2>
+      <p class="section-sub">
+        Nos formateurs sont des professionnels en activité, sélectionnés
+        pour leur expertise technique et leur capacité à transmettre.
+      </p>
+    </div>
+
+    <div class="formateurs-grid">
+      <div class="formateur-card sr sr-d1">
+        <!-- <div class="formateur-avatar fa-av-a">JN</div> -->
+         <img src="assets/jules.jpg" class="formateur-avatar fa-av-a" alt="">
+        <h4>Jean-Noël F.</h4>
+        <div class="formateur-spec">Développement Web</div>
+        <p>10 ans d'expérience en développement full-stack. Ex-lead dev chez une fintech africaine.</p>
+      </div>
+      <div class="formateur-card sr sr-d2">
+        <!-- <div class="formateur-avatar fa-av-b">AM</div> -->
+         <img src="assets/franck.jpg" class="formateur-avatar fa-av-b" alt="">
+        <h4>Astride M.</h4>
+        <div class="formateur-spec">Marketing Digital</div>
+        <p>Consultante en stratégie digitale pour PME et grandes entreprises au Cameroun et en Côte d'Ivoire.</p>
+      </div>
+      <div class="formateur-card sr sr-d3">
+        <!-- <div class="formateur-avatar fa-av-c">PK</div> -->
+         <img src="assets/paul.jpg" class="formateur-avatar fa-av-c" alt="">
+        <h4>Patrick K.</h4>
+        <div class="formateur-spec">Management &amp; Leadership</div>
+        <p>MBA HEC Paris. Directeur général d'une PME industrielle camerounaise depuis 8 ans.</p>
+      </div>
+      <div class="formateur-card sr sr-d4">
+        <!-- <div class="formateur-avatar fa-av-d">SN</div> -->
+         <img src="assets/spohie.jpg" class="formateur-avatar fa-av-d" alt="">
+        <h4>Sandra N.</h4>
+        <div class="formateur-spec">IA &amp; Data Science</div>
+        <p>Chercheuse en machine learning appliqué à l'agriculture et la santé en Afrique subsaharienne.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     INSCRIPTION
+============================================================ -->
+<section class="inscription" id="inscription">
+  <div class="container">
+    <div class="inscription-inner">
+
+      <!-- Infos pratiques -->
+      <div class="insc-info sr left">
+        <!-- <div class="eyebrow">Rejoindre le centre</div> -->
+        <h2 class="section-title"><em>Rejoindre </em>le centre </h2>
+        <p style="margin-top:18px">
+          Les inscriptions sont ouvertes en continu. Choisissez la formation
+          qui correspond à vos objectifs et déposez votre demande.
+          Notre équipe vous contacte sous 48h.
+        </p>
+
+        <div class="insc-details">
+          <div class="insc-detail">
+            <div class="insc-detail-icon"><i class="fa-solid fa-calendar-check icon-md"></i></div>
+            <div>
+              <h5>Sessions continues</h5>
+              <p>Nouvelles promotions chaque mois. Pas d'attente — démarrez rapidement.</p>
+            </div>
+          </div>
+          <div class="insc-detail">
+            <div class="insc-detail-icon"><i class="fa-solid fa-building icon-md"></i></div>
+            <div>
+              <h5>Présentiel &amp; En ligne</h5>
+              <p>Campus à Douala (N3-Bonadoumbé) ou 100% à distance selon votre situation.</p>
+            </div>
+          </div>
+          <div class="insc-detail">
+            <div class="insc-detail-icon"><i class="fa-solid fa-coins icon-md"></i></div>
+            <div>
+              <h5>Financement disponible</h5>
+              <p>Tarifs étudiants, paiement en plusieurs fois, et bourses partielles disponibles.</p>
+            </div>
+          </div>
+          <div class="insc-detail">
+            <div class="insc-detail-icon"><i class="fa-solid fa-headset icon-md"></i></div>
+            <div>
+              <h5>Accompagnement post-formation</h5>
+              <p>Suivi carrière et mise en relation avec notre réseau d'employeurs partenaires.</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="tel:+237242232210" class="btn btn-outline-dark">
+          <i class="fa-solid fa-phone icon-nav"></i>
+          Nous appeler directement
+        </a>
+      </div>
+
+      <!-- Formulaire -->
+      <div class="insc-form-wrap sr right">
+        <h3>Formulaire d'inscription</h3>
+        <p class="form-sub">Réponse garantie sous 48h ouvrées.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" placeholder="Votre prénom"/>
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" placeholder="Votre nom"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="votre@email.com"/>
+        </div>
+
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" placeholder="+237 6XX XXX XXX"/>
+        </div>
+
+        <div class="form-group">
+          <label>Formation souhaitée</label>
+          <select>
+            <option value="">Sélectionner une formation</option>
+            <option>Développement Web &amp; Mobile</option>
+            <option>Marketing Digital &amp; Growth</option>
+            <option>Management Stratégique &amp; Leadership</option>
+            <option>Cybersécurité &amp; Réseaux</option>
+            <option>Finance &amp; Gestion d'entreprise</option>
+            <option>Intelligence Artificielle &amp; Data</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Mode de formation</label>
+          <select>
+            <option value="">Sélectionner un mode</option>
+            <option>Présentiel — Douala</option>
+            <option>En ligne</option>
+            <option>Hybride (mixte)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Votre niveau actuel &amp; objectif</label>
+          <textarea placeholder="Décrivez votre profil actuel et ce que vous souhaitez accomplir."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-red form-submit">
+          <i class="fa-solid fa-paper-plane icon-nav"></i>
+          Envoyer ma demande
+        </button>
+
+        <p class="form-note">
+          <i class="fa-solid fa-lock"></i>
+          Vos informations restent strictement confidentielles
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA FINAL
+============================================================ -->
+<section class="cta-form-final" id="cta">
+  <div class="container">
+    <div class="cta-form-inner sr">
+      <h2>
+        La compétence,<br/>
+        c'est votre <em>meilleur investissement</em>
+      </h2>
+      <p>
+        Rejoignez des centaines de professionnels qui ont transformé leur
+        carrière grâce aux formations JFN Center.
+      </p>
+      <div class="cta-form-btns">
+        <a href="#inscription" class="btn btn-red">
+          <i class="fa-solid fa-pen-to-square icon-nav"></i>
+          S'inscrire maintenant
+        </a>
+        <!-- <a href="#catalogue" class="btn btn-outline">
+          <i class="fa-solid fa-list icon-nav"></i>
+          Voir toutes les formations
+        </a> -->
+        <!-- <a href="incubation.html" class="btn btn-outline">
+          <i class="fa-solid fa-rocket icon-nav"></i>
+          Pôle Incubation
+        </a> -->
+        <a href="mailto:info@jfncenter.com" class="btn btn-outline">
+          <i class="fa-solid fa-envelope icon-nav"></i>
+          Nous contacter
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER — identique à index.html
+============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <img src="assets/logo.png" alt="JFN Center" style="height:44px"/>
+          <div class="nav-logo-text"><strong>JFN Center</strong></div>
+        </a>
+        <p class="footer-brand-desc">
+          Premier incubateur agréé du Cameroun. Accompagnement des entrepreneurs
+          innovants et formation aux compétences numériques depuis Douala.
+        </p>
+        <div class="footer-socials">
+          <a href="https://linkedin.com/company/jfn-center" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://web.facebook.com/p/JFN-Center-100090157787774" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://twitter.com/jfn_center" target="_blank" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.youtube.com/@jfncenter9490" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Formations</h5>
+        <ul>
+          <li><a href="#catalogue"><i class="fa-solid fa-laptop-code"></i> Développement Web</a></li>
+          <li><a href="#catalogue"><i class="fa-solid fa-chart-line"></i> Marketing Digital</a></li>
+          <li><a href="#catalogue"><i class="fa-solid fa-shield-halved"></i> Cybersécurité</a></li>
+          <li><a href="#catalogue"><i class="fa-solid fa-brain"></i> IA &amp; Data</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>JFN Center</h5>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-house"></i> Portail principal</a></li>
+          <li><a href="incubation.html"><i class="fa-solid fa-rocket"></i> Pôle Incubation</a></li>
+          <li><a href="#"><i class="fa-solid fa-users"></i> Notre équipe</a></li>
+          <li><a href="#"><i class="fa-solid fa-newspaper"></i> Actualités</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> N3-Bonadoumbé, Douala, Cameroun</li>
+          <li><a href="tel:+237242232210"><i class="fa-solid fa-phone"></i> (+237) 242-232-210</a></li>
+          <li><a href="mailto:info@jfncenter.com"><i class="fa-solid fa-envelope"></i> info@jfncenter.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 JFN Center — Centre de Formation. Tous droits réservés.</p>
+      <p>Conçu pour <a href="https://jfncenter.com" target="_blank">jfncenter.com</a> — Douala, Cameroun</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script src="jfn.js"></script>
+<script>
+(function () {
+  const root = document.documentElement;
+  const STORAGE = 'jfn-theme';
+  function getInitialTheme() {
+    const saved = localStorage.getItem(STORAGE);
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    localStorage.setItem(STORAGE, theme);
+  }
+  applyTheme(getInitialTheme());
+})();
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* Navbar scroll */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function () {
+    navbar.classList.toggle('scrolled', window.scrollY > 48);
+  }, { passive: true });
+
+  /* Burger */
+  const burger     = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function () {
+    const open = mobileMenu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mob-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      mobileMenu.classList.remove('open');
+      burger.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* Scroll Reveal */
+  const srEls = document.querySelectorAll('.sr');
+  const srObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        srObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  srEls.forEach(function (el) { srObs.observe(el); });
+
+  /* Smooth scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const offset = (navbar ? navbar.offsetHeight : 80) + 8;
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.scrollY - offset,
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  /* Filtres catalogue */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filterBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      /* Ici : logique de filtrage à brancher quand les données sont réelles */
+    });
+  });
+
+});
+</script>
+</body>
+</html>

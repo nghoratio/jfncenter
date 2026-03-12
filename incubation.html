@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="JFN Center — Pôle Incubation. Accompagnement complet des entrepreneurs innovants au Cameroun. Pré-incubation, incubation, accélération."/>
+  <title>JFN Center — Pôle Incubation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="jfn.css"/>
+
+  <style>
+  /* ============================================================
+     PÔLE INCUBATION — styles spécifiques
+     Hérite de jfn.css (variables, reset, typo, boutons, nav, footer, sr)
+     Sections retirées vs portail :
+       — Chiffres clés globaux (30+ startups, 500+ apprenants, partenaires…)
+       — Témoignages généraux (déjà sur portail)
+       — Section partenaires globale
+       — Showcase startups (déjà sur portail)
+       — CTA "Retour au portail" comme bouton principal
+  ============================================================ */
+
+  body { padding-top: 108px; }
+  @media (max-width: 768px) { body { padding-top: 78px; } }
+
+  /* ── HERO INCUBATION ───────────────────────────────────────── */
+  .hero-incub {
+      /* Dégradé + image de fond */
+    background: linear-gradient(
+        135deg, /* angle diagonal symétrique */
+        rgba(20, 20, 20, 0.95) 0%,
+        rgba(20, 20, 20, 0.7) 30%,
+        rgba(20, 20, 20, 0.4) 60%,
+        transparent 100%
+    ), url('assets/cta-bg.jpeg');
+    background-size: cover;
+    background-position: top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0 72px;
+    min-height: calc(100vh - 108px);
+    position: relative; overflow: hidden;
+    padding: 80px 0 0;
+  }
+  .hero-incub-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(231,201,139,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(231,201,139,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  /* Lumière côté droit — distingue visuellement du hero formation (gauche) */
+  .hero-incub-glow {
+    position: absolute;
+    top: -100px; right: -60px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(160,30,34,0.16) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-incub-glow-2 {
+    position: absolute;
+    bottom: -60px; left: 10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(231,201,139,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Fil d'Ariane */
+  .breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; color: rgba(255,255,255,0.4);
+    margin-bottom: 32px;
+    position: relative; z-index: 1;
+  }
+  .breadcrumb a {
+    color: rgba(255,255,255,0.55);
+    transition: color var(--transition);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .breadcrumb a:hover { color: var(--cream); }
+  .breadcrumb a i { font-size: var(--icon-xs); }
+  .breadcrumb i.sep { font-size: 8px; color: rgba(255,255,255,0.25); }
+
+  .hero-incub-inner {
+    position: relative; z-index: 1;
+    /* align-items: center;
+    display: grid; */
+    /* grid-template-columns: 1fr 1fr; */
+    gap: 64px; align-items: center;
+    padding-bottom: 80px;
+  }
+
+  .pole-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red); border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: #fff; margin-bottom: 22px;
+  }
+  .pole-badge i { font-size: var(--icon-xs); }
+
+  .hero-incub h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 900; line-height: 1.08;
+    letter-spacing: -0.04em; color: #fff; margin-bottom: 22px;
+  }
+  .hero-incub h1 em { font-style: italic; color: var(--cream); }
+
+  .hero-incub .hero-desc {
+    font-size: 1rem; color: rgba(255,255,255,0.62);
+    max-width: 460px; margin-bottom: 36px; line-height: 1.85;
+  }
+  .hero-incub-actions { display: flex;  gap: 12px; }
+
+  /* Panneau visuel droite — 4 cartes phases */
+  .hero-incub-visual { display: flex; flex-direction: column; gap: 10px; }
+  .hiv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hiv-badge {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(231,201,139,0.14);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex; align-items: center; gap: 12px;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    cursor: default;
+  }
+  .hiv-badge:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(231,201,139,0.28);
+    transform: translateY(-2px);
+  }
+  .hiv-badge i { font-size: var(--icon-md); color: var(--cream); flex-shrink: 0; }
+  .hiv-badge span {
+    font-family: var(--font-head); font-size: 0.75rem;
+    font-weight: 700; color: #fff;
+    letter-spacing: -0.02em; line-height: 1.3;
+  }
+  .hiv-badge.full { grid-column: span 2; }
+
+  /* Barre rouge sous le hero */
+  .hero-incub-bar {
+    background: var(--red); padding: 14px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    position: relative; z-index: 1;
+  }
+  .hib-inner {
+    display: flex; justify-content: center;
+    align-items: center; gap: 0; flex-wrap: wrap;
+  }
+  .hib-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 28px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: rgba(255,255,255,0.9); white-space: nowrap;
+  }
+  .hib-item:last-child { border-right: none; }
+  .hib-item i { font-size: var(--icon-xs); color: var(--cream); }
+
+  /* ── PHASES DU PROGRAMME ───────────────────────────────────── */
+  .phases { padding: var(--section-py) 0; background: var(--bg); }
+  .phases-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .phase-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    position: relative; overflow: hidden;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+  .phase-card:hover {
+    border-color: var(--red);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+  }
+  .phase-bg-num {
+    position: absolute; top: 12px; right: 16px;
+    font-family: var(--font-head); font-size: 5rem; font-weight: 900;
+    color: var(--border-light); line-height: 1;
+    letter-spacing: -0.04em; pointer-events: none;
+    transition: color var(--transition);
+  }
+  .phase-card:hover .phase-bg-num { color: rgba(160,30,34,0.07); }
+  .phase-icon {
+    width: 50px; height: 50px;
+    background: rgba(160,30,34,0.08); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    transition: background var(--transition);
+  }
+  .phase-card:hover .phase-icon { background: rgba(160,30,34,0.14); }
+  .phase-icon i { font-size: var(--icon-lg); color: var(--red); }
+  .phase-card h3 {
+    font-family: var(--font-head); font-size: 1rem; font-weight: 800;
+    color: var(--text-1); margin-bottom: 12px;
+    letter-spacing: -0.03em; line-height: 1.2;
+  }
+  .phase-card p {
+    font-size: 0.875rem; color: var(--text-3);
+    line-height: 1.75; margin-bottom: 20px;
+  }
+  .phase-list { display: flex; flex-direction: column; gap: 8px; }
+  .phase-list li {
+    display: flex; align-items: flex-start; gap: 9px;
+    font-size: 0.84rem; color: var(--text-2); line-height: 1.5;
+  }
+  .phase-list li i { font-size: var(--icon-xs); color: var(--red); margin-top: 4px; flex-shrink: 0; }
+
+  .phases-connector {
+    display: flex; align-items: center; justify-content: center;
+    gap: 20px; margin-top: 32px;
+    color: var(--text-3); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .phases-connector::before,
+  .phases-connector::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .phases-connector i { font-size: var(--icon-sm); color: var(--red); }
+
+  /* ── SERVICES ──────────────────────────────────────────────── */
+  .services { padding: var(--section-py) 0; background: var(--bg-alt); }
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .service-item {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    display: flex; align-items: flex-start; gap: 18px;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .service-item:hover { border-color: var(--red); transform: translateX(4px); }
+  .service-icon {
+    width: 46px; height: 46px; background: var(--nav-bg);
+    border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .service-icon i { font-size: var(--icon-md); color: var(--cream); }
+  .service-item h4 {
+    font-family: var(--font-head); font-size: 0.88rem; font-weight: 700;
+    color: var(--text-1); margin-bottom: 6px; letter-spacing: -0.02em;
+  }
+  .service-item p { font-size: 0.875rem; color: var(--text-3); line-height: 1.7; }
+
+  /* ── CRITÈRES D'ÉLIGIBILITÉ ────────────────────────────────── */
+  /*
+     Section propre à l'incubation — absente du portail et de la formation.
+     Répond à la question que tout candidat se pose en arrivant sur la page.
+  */
+  .eligibility { padding: var(--section-py) 0; background: var(--bg); }
+  .eligibility-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  /* Visuel gauche */
+  .eligibility-visual { position: relative; }
+  .elig-img-wrap {
+    border-radius: var(--radius-lg); overflow: hidden;
+    background: url('assets/incu.jpeg') center/cover no-repeat; aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+  }
+  .elig-img-placeholder {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 14px;
+    color: rgba(255,255,255,0.15);
+  }
+  .elig-img-placeholder i { font-size: var(--icon-xl); }
+  .elig-img-placeholder span {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .elig-float {
+    position: absolute; bottom: -16px; right: -16px;
+    background: var(--red); color: #fff;
+    border-radius: var(--radius);
+    padding: 16px 20px; text-align: center;
+    box-shadow: 0 12px 32px rgba(160,30,34,0.3);
+  }
+  .elig-float strong {
+    display: block; font-family: var(--font-head);
+    font-size: 1.6rem; font-weight: 900;
+    line-height: 1; letter-spacing: -0.04em;
+  }
+  .elig-float span {
+    display: block; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    opacity: 0.82; margin-top: 4px;
+  }
+
+  /* Critères — liste droite */
+  .elig-criteria { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .elig-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 18px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .elig-item:hover { border-color: var(--red); transform: translateX(4px); }
+  .elig-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(160,30,34,0.08); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background var(--transition);
+  }
+  .elig-item:hover .elig-icon { background: rgba(160,30,34,0.14); }
+  .elig-icon i { font-size: var(--icon-md); color: var(--red); }
+  .elig-text h5 {
+    font-family: var(--font-head); font-size: 0.82rem; font-weight: 700;
+    color: var(--text-1); margin-bottom: 4px; letter-spacing: -0.02em;
+  }
+  .elig-text p { font-size: 0.84rem; color: var(--text-3); line-height: 1.6; }
+
+  /* ── PROCESSUS + FORMULAIRE ────────────────────────────────── */
+  .process { padding: var(--section-py) 0; background: var(--bg-alt); }
+  .process-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+
+  .process-steps { display: flex; flex-direction: column; gap: 0; }
+  .process-step {
+    display: flex; gap: 20px;
+    padding: 24px 0; border-bottom: 1px solid var(--border);
+  }
+  .process-step:first-child { border-top: 1px solid var(--border); }
+  .ps-num {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: var(--nav-bg); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-size: 0.78rem; font-weight: 800;
+    color: var(--cream); margin-top: 2px;
+    transition: background var(--transition), color var(--transition);
+  }
+  .process-step:hover .ps-num { background: var(--red); color: #fff; }
+  .ps-body h4 {
+    font-family: var(--font-head); font-size: 0.9rem; font-weight: 700;
+    color: var(--text-1); margin-bottom: 5px; letter-spacing: -0.02em;
+  }
+  .ps-body p { font-size: 0.875rem; color: var(--text-3); line-height: 1.65; }
+
+  /* Formulaire */
+  .cand-form-wrap {
+    background: var(--nav-bg); border-radius: var(--radius-lg);
+    padding: 40px; border: 1px solid rgba(231,201,139,0.12);
+    position: sticky; top: 120px;
+  }
+  .cand-form-wrap h3 {
+    font-family: var(--font-head); font-size: 1rem; font-weight: 800;
+    color: #fff; margin-bottom: 6px; letter-spacing: -0.03em;
+  }
+  .cand-form-wrap p.form-sub {
+    font-size: 0.85rem; color: rgba(255,255,255,0.5);
+    margin-bottom: 28px; line-height: 1.6;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6); margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 12px 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    font-family: var(--font-body); font-size: 0.875rem; color: #fff;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.28); }
+  .form-group select { color: rgba(255,255,255,0.7); cursor: pointer; }
+  .form-group select option { background: var(--nav-bg); color: #fff; }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--cream);
+    box-shadow: 0 0 0 3px rgba(231,201,139,0.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 86px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-submit { width: 100%; justify-content: center; margin-top: 6px; }
+  .form-note {
+    text-align: center; font-size: 11px;
+    color: rgba(255,255,255,0.35); margin-top: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .form-note i { font-size: var(--icon-xs); color: rgba(255,255,255,0.4); }
+
+  /* ── MENTORS ───────────────────────────────────────────────── */
+  /*
+     Section propre à l'incubation — absente du portail et de la formation.
+     Les mentors sont le cœur de la valeur de l'incubation.
+  */
+  .mentors { padding: var(--section-py) 0; background: var(--bg); }
+  .mentors-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  }
+  .mentor-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px 20px; text-align: center;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+  .mentor-card:hover {
+    border-color: var(--red);
+    transform: translateY(-4px); box-shadow: var(--shadow-md);
+  }
+  .mentor-avatar {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-size: 1.4rem; font-weight: 900;
+    color: #fff; margin: 0 auto 16px;
+  }
+  .ma-a { background: var(--nav-bg); }
+  .ma-b { background: var(--red); }
+  .ma-c { background: #1D3A6E; }
+  .ma-d { background: #0E4D4D; }
+  .mentor-card h4 {
+    font-family: var(--font-head); font-size: 0.82rem; font-weight: 700;
+    color: var(--text-1); margin-bottom: 4px; letter-spacing: -0.02em;
+  }
+  .mentor-spec {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 10px;
+  }
+  .mentor-card p { font-size: 0.82rem; color: var(--text-3); line-height: 1.6; }
+
+  /* ── CTA FINAL ─────────────────────────────────────────────── */
+  /* Fond anthracite — même logique que formation.html (rouge réservé au portail) */
+  .cta-incub-final {
+    background: var(--nav-bg); padding: 88px 0;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-incub-final::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(231,201,139,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(231,201,139,0.04) 1px, transparent 1px);
+    background-size: 44px 44px; pointer-events: none;
+  }
+  .cta-incub-final::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--cream);
+  }
+  .cta-incub-inner { position: relative; z-index: 1; }
+  .cta-incub-inner h2 {
+    font-family: var(--font-head);
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 900; color: #fff;
+    margin-bottom: 16px; letter-spacing: -0.04em; line-height: 1.1;
+  }
+  .cta-incub-inner h2 em { font-style: italic; color: var(--cream); }
+  .cta-incub-inner p {
+    color: rgba(255,255,255,0.65); font-size: 1rem;
+    max-width: 460px; margin: 0 auto 36px; line-height: 1.8;
+  }
+  .cta-incub-btns {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  }
+
+  /* ── RESPONSIVE ────────────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .hero-incub-inner  { grid-template-columns: 1fr; padding-bottom: 52px; }
+    .hero-incub-visual { display: none; }
+    .phases-grid       { grid-template-columns: 1fr 1fr; }
+    .services-grid     { grid-template-columns: 1fr; }
+    .eligibility-inner { grid-template-columns: 1fr; gap: 48px; }
+    .process-inner     { grid-template-columns: 1fr; gap: 48px; }
+    .cand-form-wrap    { position: static; }
+    .mentors-grid      { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .hero-incub        { padding: 56px 0 0; }
+    .hero-incub h1     { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+    .hero-incub-actions { flex-direction: column; }
+    .hero-incub-actions .btn { width: 100%; justify-content: center; }
+    .hib-inner         { flex-direction: column; }
+    .hib-item          { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); width: 100%; justify-content: center; }
+    .hib-item:last-child { border-bottom: none; }
+    .phases-grid       { grid-template-columns: 1fr; }
+    .form-row          { grid-template-columns: 1fr; }
+    .elig-float        { position: static; margin-top: 14px; display: inline-block; }
+    .cta-incub-btns    { flex-direction: column; align-items: center; }
+    .cta-incub-btns .btn { width: 100%; max-width: 320px; justify-content: center; }
+  }
+  @media (max-width: 480px) {
+    .mentors-grid      { grid-template-columns: 1fr; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<header class="nav-header" id="navbar">
+  <div class="nav-top">
+    <div class="nav-top-inner">
+      <div class="nav-top-contact">
+        <a href="tel:+237242232210">
+          <i class="fa-solid fa-phone icon-nav"></i>
+          (+237) 242-232-210
+        </a>
+        <a href="mailto:info@jfncenter.com">
+          <i class="fa-solid fa-envelope icon-nav"></i>
+          info@jfncenter.com
+        </a>
+      </div>
+      <div class="nav-top-right">
+        <nav class="nav-socials">
+          <a href="https://linkedin.com/company/jfn-center" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://web.facebook.com/p/JFN-Center-100090157787774" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://twitter.com/jfn_center" target="_blank" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.youtube.com/@jfncenter9490" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-main">
+    <div class="nav-main-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.png" alt="JFN Center"/>
+        <div class="nav-logo-text">
+          <strong>JFN Center</strong>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" value="accueil">Accueil</a>
+        <a href="#phases">Phases</a>
+        <a href="#services">Services</a>
+        <a href="#eligibility">Éligibilité</a>
+        <a href="formation.html" value="formations">Formation</a>
+      </nav>
+
+      <div class="nav-controls">
+        <nav class="nav-links">
+          <a href="#candidature" class="nav-cta" value="incubation">
+            Candidater
+            <i class="fa-solid fa-arrow-right icon-nav"></i>
+          </a>
+        </nav>
+        <button class="burger" id="burger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <nav>
+    <a href="index.html"     class="mob-link">Accueil</a>
+    <a href="#phases"        class="mob-link">Phases</a>
+    <a href="#services"      class="mob-link">Services</a>
+    <a href="#eligibility"   class="mob-link">Éligibilité</a>
+    <a href="formation.html" class="mob-link">Formation</a>
+    <a href="#candidature"   class="mob-cta mob-link">Candidater</a>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============================================================
+     HERO INCUBATION
+============================================================ -->
+<section class="hero-incub" id="hero">
+  <div class="hero-incub-pattern"></div>
+  <div class="hero-incub-glow"></div>
+  <div class="hero-incub-glow-2"></div>
+
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">
+        <i class="fa-solid fa-house"></i>
+        JFN Center
+      </a>
+      <i class="fa-solid fa-chevron-right sep"></i>
+      <span>Pôle Incubation</span>
+    </div>
+
+    <div class="hero-incub-inner">
+      <!-- Texte gauche -->
+      <div>
+        <!-- <div class="pole-badge">
+          <i class="fa-solid fa-rocket icon-nav"></i>
+          Pôle Incubation
+        </div> -->
+        <h1>
+          De l'idée à <em>l'entreprise</em><br/>
+          qui dure
+        </h1>
+        <p class="hero-desc">
+          Accompagnement sur-mesure, réseau d'experts et accès aux financements.
+          JFN Center vous accompagne à chaque étape de la validation de concept à sa réalisation.
+        </p>
+        <div class="hero-incub-actions">
+          <a href="#candidature" class="btn btn-red">
+            <i class="fa-solid fa-file-pen icon-nav"></i>
+            Déposer ma candidature
+          </a>
+          <a href="#phases" class="btn btn-ghost-white">
+            <i class="fa-solid fa-layer-group icon-nav"></i>
+            Voir les phases
+          </a>
+        </div>
+      </div>
+
+      <!-- Visuel droite
+      <div class="hero-incub-visual">
+        <div class="hiv-row">
+          <div class="hiv-badge">
+            <i class="fa-solid fa-magnifying-glass icon-ui"></i>
+            <span>Pré-incubation &amp; Validation</span>
+          </div>
+          <div class="hiv-badge">
+            <i class="fa-solid fa-seedling icon-ui"></i>
+            <span>Incubation &amp; Développement</span>
+          </div>
+        </div>
+        <div class="hiv-row">
+          <div class="hiv-badge">
+            <i class="fa-solid fa-rocket icon-ui"></i>
+            <span>Accélération &amp; Scale</span>
+          </div>
+          <div class="hiv-badge">
+            <i class="fa-solid fa-coins icon-ui"></i>
+            <span>Accès au Financement</span>
+          </div>
+        </div>
+        <div class="hiv-row">
+          <div class="hiv-badge">
+            <i class="fa-solid fa-users icon-ui"></i>
+            <span>Mentorat &amp; Réseau Experts</span>
+          </div>
+          <div class="hiv-badge">
+            <i class="fa-solid fa-scale-balanced icon-ui"></i>
+            <span>Accompagnement Juridique</span>
+          </div>
+        </div>
+        <div class="hiv-row">
+          <div class="hiv-badge full">
+            <i class="fa-solid fa-award icon-ui"></i>
+            <span>1er incubateur agréé du Cameroun — MINEFOP &amp; MINPMEESA</span>
+          </div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+
+  <!-- Barre de réassurance -->
+  <div class="hero-incub-bar">
+    <div class="container">
+      <div class="hib-inner">
+        <!-- <div class="hib-item"><i class="fa-solid fa-rocket"></i> 30+ startups accompagnées</div> -->
+        <div class="hib-item"><i class="fa-solid fa-award"></i> 1er incubateur agréé Cameroun</div>
+        <div class="hib-item"><i class="fa-solid fa-globe"></i> Partenaire E4IMPACT — Milan</div>
+        <div class="hib-item"><i class="fa-solid fa-coins"></i> Accès au financement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PHASES DU PROGRAMME
+============================================================ -->
+<section class="phases" id="phases">
+  <div class="container">
+    <div class="section-hd centered sr">
+      <!-- <div class="eyebrow centered">Programme d'accompagnement</div> -->
+      <h2 class="section-title">Trois phases pour <em>transformer</em> votre projet</h2>
+      <p class="section-sub">
+        Un parcours progressif, de l'étincelle de départ à l'entreprise qui décolle.
+      </p>
+    </div>
+
+    <div class="phases-grid">
+      <div class="phase-card sr sr-d1">
+        <div class="phase-bg-num">01</div>
+        <div class="phase-icon"><i class="fa-solid fa-magnifying-glass icon-card"></i></div>
+        <h3>Validez votre idée</h3>
+        <p>Nous vous aidons à transformer votre intuition en un projet viable, sans faux départs.</p>
+        <ul class="phase-list">
+          <li><i class="fa-solid fa-circle-check"></i> Clarifiez votre vision avec le design thinking</li>
+          <li><i class="fa-solid fa-circle-check"></i> Confrontez votre idée au marché réel</li>
+          <li><i class="fa-solid fa-circle-check"></i> Construisez un modèle économique robuste</li>
+          <li><i class="fa-solid fa-circle-check"></i> Bénéficiez d'un mentor dédié</li>
+        </ul>
+      </div>
+
+      <div class="phase-card sr sr-d2">
+        <div class="phase-bg-num">02</div>
+        <div class="phase-icon"><i class="fa-solid fa-seedling icon-card"></i></div>
+        <h3>Lancez-vous sur le marché</h3>
+        <p>Vous développez votre solution avec l'appui de nos experts techniques et métiers.</p>
+        <ul class="phase-list">
+          <li><i class="fa-solid fa-circle-check"></i> Créez votre premier prototype fonctionnel (MVP)</li>
+          <li><i class="fa-solid fa-circle-check"></i> Testez et ajustez avec des utilisateurs réels</li>
+          <li><i class="fa-solid fa-circle-check"></i> Installez-vous dans notre espace de coworking</li>
+          <li><i class="fa-solid fa-circle-check"></i> Sécurisez votre structure (juridique, fiscal)</li>
+        </ul>
+      </div>
+
+      <div class="phase-card sr sr-d3">
+        <div class="phase-bg-num">03</div>
+        <div class="phase-icon"><i class="fa-solid fa-rocket icon-card"></i></div>
+        <h3>Passez à l'échelle supérieure</h3>
+        <p>Nous vous connectons aux bons réseaux pour accélérer votre développement.</p>
+        <ul class="phase-list">
+          <li><i class="fa-solid fa-circle-check"></i> Structurez votre stratégie de croissance</li>
+          <li><i class="fa-solid fa-circle-check"></i> Préparez et rencontrez des investisseurs</li>
+          <li><i class="fa-solid fa-circle-check"></i> Déployez votre solution sur le marché régional</li>
+          <li><i class="fa-solid fa-circle-check"></i> Accédez aux opportunités en Afrique et à l'international</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phases-connector sr">
+      <i class="fa-solid fa-arrow-down"></i>
+      Parcours continu — durée adaptée à chaque projet
+      <i class="fa-solid fa-arrow-down"></i>
+    </div>
+  </div>
+</section>
+
+<!--  ============================================================
+     SERVICES D'ACCOMPAGNEMENT
+============================================================
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-hd sr">
+      <div class="eyebrow">Ce que nous offrons</div>
+      <h2 class="section-title">Un accompagnement <em>complet</em> à chaque étape</h2>
+      <p class="section-sub">
+        Des ressources humaines, techniques et financières pour
+        maximiser vos chances de succès.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-item sr sr-d1">
+        <div class="service-icon"><i class="fa-solid fa-users icon-ui"></i></div>
+        <div>
+          <h4>Mentorat &amp; Coaching personnalisé</h4>
+          <p>Accès à un réseau de mentors expérimentés issus du monde de l'entreprise, de la finance et de la technologie pour guider votre développement.</p>
+        </div>
+      </div>
+      <div class="service-item sr sr-d2">
+        <div class="service-icon"><i class="fa-solid fa-coins icon-ui"></i></div>
+        <div>
+          <h4>Accès au financement</h4>
+          <p>Accompagnement dans la rédaction de votre business plan et mise en relation avec des fonds d'investissement partenaires au Cameroun et à l'international.</p>
+        </div>
+      </div>
+      <div class="service-item sr sr-d3">
+        <div class="service-icon"><i class="fa-solid fa-laptop-code icon-ui"></i></div>
+        <div>
+          <h4>Développement produit &amp; Digital</h4>
+          <p>Accès à des experts techniques pour le développement de produits numériques, applications et solutions basées sur les technologies avancées.</p>
+        </div>
+      </div>
+      <div class="service-item sr sr-d4">
+        <div class="service-icon"><i class="fa-solid fa-building icon-ui"></i></div>
+        <div>
+          <h4>Espace de travail équipé</h4>
+          <p>Accès à notre espace de coworking, aux équipements techniques, à la bibliothèque de ressources et aux salles de réunion équipées.</p>
+        </div>
+      </div>
+      <div class="service-item sr sr-d5">
+        <div class="service-icon"><i class="fa-solid fa-scale-balanced icon-ui"></i></div>
+        <div>
+          <h4>Accompagnement juridique</h4>
+          <p>Aide à la constitution juridique, rédaction de statuts, protection de la propriété intellectuelle et conformité réglementaire.</p>
+        </div>
+      </div>
+      <div class="service-item sr sr-d6">
+        <div class="service-icon"><i class="fa-solid fa-globe-africa icon-ui"></i></div>
+        <div>
+          <h4>Réseau international E4IMPACT</h4>
+          <p>Connexion à l'écosystème E4IMPACT et à son réseau d'universités, de fonds et d'entreprises partenaires en Europe et en Afrique.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<!-- ============================================================
+     STARTUPS INCUBÉES
+============================================================ -->
+<section class="startups" id="startups">
+  <div class="container">
+    <div class="section-hd sr">
+      <div class="eyebrow">Startups incubées</div>
+      <h2 class="section-title">Ils ont choisi JFN Center <em>pour se lancer</em></h2>
+      <p class="section-sub">
+        Quelques-unes des startups accompagnées par notre programme d'incubation.
+      </p>
+    </div>
+
+    <div class="startups-grid">
+      <div class="startup-card sr sr-d1">
+        <img src="assets/logo/Plan-de-travail-1-copie-3_105603-1.webp" class="startup-logo sl-a" alt="">
+        <h4>NMD</h4>
+        <div class="startup-sector">Infrastructure · Reseau</div>
+        <p>Spécialisé dans le déploiement de fibre optique, maintenance réseau et génie civil</p>
+        <div class="startup-tag">
+          <i class="fa-solid fa-code"></i>
+          En développement
+        </div>
+      </div>
+
+      <div class="startup-card sr sr-d2">
+        <!-- <div class="startup-logo sl-b">E</div> -->
+        <img src="assets/logo/ubtscameroonsa_logo.jpg" class="startup-logo sl-b" alt="UBTS">
+        <h4>UBTS</h4>
+        <div class="startup-sector">Education · EdTech</div>
+        <p>Plateforme de formation à distance et solutions numériques pour l'éducation (E-learning)</p>
+        <div class="startup-tag">
+          <i class="fa-solid fa-rocket"></i>
+          Phase de scale
+        </div>
+      </div>
+
+      <div class="startup-card sr sr-d3">
+        <!-- <div class="startup-logo sl-c">P</div> -->
+        <img src="assets/logo/sanagri.png" class="startup-logo sl-c" alt="Sanagri">
+        <h4>Sanagri</h4>
+        <div class="startup-sector">Agro-industrie</div>
+        <p>Transformation et valorisation de produits agricoles locaux (souvent lié à l'alimentation saine)</p>
+        <div class="startup-tag">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+          En acceleration
+        </div>
+      </div>
+
+      <div class="startup-card sr sr-d4">
+        <!-- <div class="startup-logo sl-d">S</div> -->
+         <img src="assets/logo/zanagreen.jpg" class="startup-logo sl-d" alt="ZanaGreen">
+        <h4>Zaya Green Food</h4>
+        <div class="startup-sector">Agroalimentaire · Green Economy</div>
+        <p>Transformation de produits bio (ex: farines locales, produits séchés)</p>
+        <div class="startup-tag">
+          <!-- <i class="fa-solid fa-seedling" ></i> en incubation-->
+          <i class="fa-solid fa-arrow-trend-up"></i>
+          En accélération
+        </div>
+      </div>
+
+      <div class="startup-card sr sr-d5">
+        <!-- <div class="startup-logo sl-e">L</div> -->
+        <img src="assets/logo/glouglou.png" class="startup-logo sl-e" alt="Glouglou Ships">
+        <h4>Glouglou ships</h4>
+        <div class="startup-sector">Livraison · Logistique</div>
+        <p>Service de livraison de proximité (souvent boissons et courses) via application mobile</p>
+        <div class="startup-tag">
+          <!-- <i class="fa-solid fa-rocket"></i> phase de scale -->
+          <i class="fa-solid fa-seedling" ></i>
+          En incubation
+        </div>
+      </div>
+
+      <div class="startup-card cta-card sr sr-d6">
+        <div class="cta-card-inner">
+          <i class="fa-solid fa-circle-plus icon-stat"></i>
+          <h4>Votre startup ici</h4>
+          <p>Rejoignez le prochain programme d'incubation JFN Center.</p>
+          <a href="incubation.html" class="btn btn-outline btn-sm">
+            Candidater
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CRITÈRES D'ÉLIGIBILITÉ
+     Section propre à l'incubation — absente du portail
+============================================================ -->
+<section class="eligibility" id="eligibility">
+  <div class="container">
+    <div class="eligibility-inner">
+
+      <!-- Visuel gauche -->
+      <div class="eligibility-visual sr left">
+        <div class="elig-img-wrap">
+          <div class="elig-img-placeholder">
+            <!-- <i class="fa-solid fa-handshake icon-xl"></i>
+            <span>Séance de mentorat — JFN Center</span> -->
+          </div>
+        </div>
+        <div class="elig-float">
+          <strong>5+</strong>
+          <span>Ans d'expérience</span>
+        </div>
+      </div>
+
+      <!-- Critères droite -->
+      <div class="sr right">
+        <div class="eyebrow">Qui peut candidater ?</div>
+        <h2 class="section-title">Ce que nous cherchons chez <em>vous</em></h2>
+        <p style="margin-top:18px; font-size:0.975rem; color:var(--text-2); line-height:1.85;">
+            Étudiant, salarié, entrepreneur déjà lancé ? Si vous avez une idée et l'envie d'entreprendre, vous êtes au bon endroit.
+        </p>
+
+        <div class="elig-criteria">
+          <div class="elig-item">
+            <div class="elig-icon"><i class="fa-solid fa-lightbulb icon-md"></i></div>
+            <div class="elig-text">
+              <h5>L'innovation</h5>
+              <p>Un projet qui apporte une solution nouvelle à un vrai problème.</p>
+            </div>
+          </div>
+          <div class="elig-item">
+            <div class="elig-icon"><i class="fa-solid fa-fire icon-md"></i></div>
+            <div class="elig-text">
+              <h5>L'engagement</h5>
+              <p>Une détermination à vous investir pleinement, du début à la fin.</p>
+            </div>
+          </div>
+          <div class="elig-item">
+            <div class="elig-icon"><i class="fa-solid fa-globe-africa icon-md"></i></div>
+            <div class="elig-text">
+              <h5>L'impact</h5>
+              <p>Une ambition de changer les choses au Cameroun ou en Afrique centrale.</p>
+            </div>
+          </div>
+          <div class="elig-item">
+            <div class="elig-icon"><i class="fa-solid fa-users icon-md"></i></div>
+            <div class="elig-text">
+              <h5>L'équipe (ou pas)</h5>
+              <p>Solo ou collectif, nous croyons avant tout en la personne qui porte le projet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROCESSUS & FORMULAIRE DE CANDIDATURE
+============================================================ -->
+<section class="process" id="candidature">
+  <div class="container">
+    <div class="process-inner">
+
+      <!-- Étapes gauche -->
+      <div>
+        <div class="section-hd sr left">
+          <div class="eyebrow">Comment candidater</div>
+          <h2 class="section-title">Un processus <em>simple</em> et transparent</h2>
+          <p class="section-sub">
+            Les candidatures sont ouvertes toute l'année.
+            Notre équipe vous contacte sous 72h après réception de votre dossier.
+          </p>
+        </div>
+
+        <div class="process-steps">
+          <div class="process-step sr">
+            <div class="ps-num">01</div>
+            <div class="ps-body">
+              <h4>Soumission du dossier</h4>
+              <p>Remplissez le formulaire ci-contre avec les informations clés sur votre projet et votre parcours.</p>
+            </div>
+          </div>
+          <div class="process-step sr">
+            <div class="ps-num">02</div>
+            <div class="ps-body">
+              <h4>Entretien de sélection</h4>
+              <p>Notre équipe vous contacte pour un entretien de 30 min afin d'évaluer votre projet et votre motivation.</p>
+            </div>
+          </div>
+          <div class="process-step sr">
+            <div class="ps-num">03</div>
+            <div class="ps-body">
+              <h4>Décision et intégration</h4>
+              <p>Vous recevez notre décision sous 7 jours. Si sélectionné, nous définissons ensemble la date d'entrée.</p>
+            </div>
+          </div>
+          <div class="process-step sr">
+            <div class="ps-num">04</div>
+            <div class="ps-body">
+              <h4>Démarrage de l'accompagnement</h4>
+              <p>Vous intégrez le programme et bénéficiez immédiatement du suivi personnalisé de votre mentor référent.</p>
+            </div>
+          </div>
+        </div>
+        <br>
+        <a href="tel:+237242232210" class="btn btn-outline-dark">
+          <i class="fa-solid fa-phone icon-nav"></i>
+          Nous appeler directement
+        </a>
+      </div>
+
+      <!-- Formulaire droite -->
+      <div class="cand-form-wrap sr right">
+        <h3>Formulaire de candidature</h3>
+        <p class="form-sub">Réponse garantie sous 72h ouvrées.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" placeholder="Votre prénom"/>
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" placeholder="Votre nom"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="votre@email.com"/>
+        </div>
+
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" placeholder="+237 6XX XXX XXX"/>
+        </div>
+
+        <div class="form-group">
+          <label>Nom du projet / startup</label>
+          <input type="text" placeholder="Ex : AgriTech CM"/>
+        </div>
+
+        <div class="form-group">
+          <label>Secteur d'activité</label>
+          <select>
+            <option value="">Sélectionner un secteur</option>
+            <option>Agriculture &amp; Agritech</option>
+            <option>Santé &amp; HealthTech</option>
+            <option>FinTech &amp; Paiement</option>
+            <option>EdTech &amp; Formation</option>
+            <option>Logistique &amp; Transport</option>
+            <option>E-commerce &amp; Retail</option>
+            <option>Énergie &amp; Environnement</option>
+            <option>Autre</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Phase actuelle du projet</label>
+          <select>
+            <option value="">Sélectionner une phase</option>
+            <option>Idée — pas encore de produit</option>
+            <option>MVP en cours de développement</option>
+            <option>Produit testé — premiers clients</option>
+            <option>Entreprise créée — en croissance</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Décrivez votre projet</label>
+          <textarea placeholder="Quel problème résolvez-vous ? Quelle est votre solution ?"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-red form-submit">
+          <i class="fa-solid fa-paper-plane icon-nav"></i>
+          Envoyer ma candidature
+        </button>
+
+        <p class="form-note">
+          <i class="fa-solid fa-lock"></i>
+          Vos informations restent strictement confidentielles
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MENTORS
+     Section propre à l'incubation — absente du portail
+============================================================ -->
+<section class="mentors" id="mentors">
+  <div class="container">
+    <div class="section-hd centered sr">
+      <!-- <div class="eyebrow centered">Nos mentors</div> -->
+      <h2 class="section-title">Des experts qui <em>s'engagent</em> à vos côtés</h2>
+      <p class="section-sub">
+        Des professionnels aguerris, issus du monde de l'entreprise,
+        de la finance et de la technologie, disponibles tout au long de votre parcours.
+      </p>
+    </div>
+
+    <div class="mentors-grid">
+      <div class="mentor-card sr sr-d1">
+        <!-- <div class="mentor-avatar ma-a">DK</div> -->
+         <img src="assets/paul.jpg" class="mentor-avatar ma-a" alt="">
+        <h4>David K.</h4>
+        <div class="mentor-spec">Finance &amp; Investissement</div>
+        <p>15 ans en capital-risque. Ex-directeur de fonds d'investissement panafricain basé à Douala.</p>
+      </div>
+      <div class="mentor-card sr sr-d2">
+        <!-- <div class="mentor-avatar ma-b">CN</div> -->
+         <img src="assets/spohie.jpg" class="mentor-avatar ma-a" alt="">
+        <h4>Carine N.</h4>
+        <div class="mentor-spec">Stratégie &amp; Business Dev.</div>
+        <p>Consultante stratégie pour PME innovantes. Diplômée HEC Paris, 12 ans d'expérience terrain en Afrique.</p>
+      </div>
+      <div class="mentor-card sr sr-d3">
+        <!-- <div class="mentor-avatar ma-c">BM</div> -->
+         <img src="assets/franck.jpg" class="mentor-avatar ma-a" alt="">
+        <h4>Boris M.</h4>
+        <div class="mentor-spec">Tech &amp; Produit Digital</div>
+        <p>CTO co-fondateur de deux startups tech africaines. Expert en développement produit et architecture système.</p>
+      </div>
+      <div class="mentor-card sr sr-d4">
+        <!-- <div class="mentor-avatar ma-d">FT</div> -->
+         <img src="assets/jean.jpg" class="mentor-avatar ma-a" alt="">
+        <h4>Fatima T.</h4>
+        <div class="mentor-spec">Marketing &amp; Croissance</div>
+        <p>Ancienne directrice marketing d'une licorne africaine. Spécialiste growth hacking et expansion marché.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA FINAL
+============================================================ -->
+<section class="cta-incub-final" id="cta">
+  <div class="container">
+    <div class="cta-incub-inner sr">
+      <h2>
+        Votre projet mérite<br/>
+        <em>le meilleur accompagnement</em>
+      </h2>
+      <p>
+        Rejoignez le programme d'incubation JFN Center et transformez
+        votre idée en une entreprise à fort impact en Afrique.
+      </p>
+      <div class="cta-incub-btns">
+        <a href="#candidature" class="btn btn-red">
+          <i class="fa-solid fa-file-pen icon-nav"></i>
+          Candidater maintenant
+        </a>
+        <!-- <a href="#phases" class="btn btn-outline">
+          <i class="fa-solid fa-layer-group icon-nav"></i>
+          Revoir les phases
+        </a> -->
+        <a href="mailto:info@jfncenter.com" class="btn btn-outline">
+          <i class="fa-solid fa-envelope icon-nav"></i>
+          Nous contacter
+        </a>
+        <!-- <a href="formation.html" class="btn btn-outline">
+          <i class="fa-solid fa-graduation-cap icon-nav"></i>
+          Centre de Formation
+        </a> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER — identique à index.html
+============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <img src="assets/logo.png" alt="JFN Center" style="height:44px"/>
+          <div class="nav-logo-text"><strong>JFN Center</strong></div>
+        </a>
+        <p class="footer-brand-desc">
+          Premier incubateur agréé du Cameroun. Accompagnement des entrepreneurs
+          innovants et formation aux compétences numériques depuis Douala.
+        </p>
+        <div class="footer-socials">
+          <a href="https://linkedin.com/company/jfn-center" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://web.facebook.com/p/JFN-Center-100090157787774" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://twitter.com/jfn_center" target="_blank" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.youtube.com/@jfncenter9490" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Programme</h5>
+        <ul>
+          <li><a href="#phases"><i class="fa-solid fa-layer-group"></i> Les phases</a></li>
+          <li><a href="#services"><i class="fa-solid fa-briefcase"></i> Nos services</a></li>
+          <li><a href="#eligibility"><i class="fa-solid fa-circle-check"></i> Éligibilité</a></li>
+          <li><a href="#candidature"><i class="fa-solid fa-file-pen"></i> Candidater</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>JFN Center</h5>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-house"></i> Portail principal</a></li>
+          <li><a href="formation.html"><i class="fa-solid fa-graduation-cap"></i> Centre de Formation</a></li>
+          <li><a href="#"><i class="fa-solid fa-users"></i> Notre équipe</a></li>
+          <li><a href="#"><i class="fa-solid fa-newspaper"></i> Actualités</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> N3-Bonadoumbé, Douala, Cameroun</li>
+          <li><a href="tel:+237242232210"><i class="fa-solid fa-phone"></i> (+237) 242-232-210</a></li>
+          <li><a href="mailto:info@jfncenter.com"><i class="fa-solid fa-envelope"></i> info@jfncenter.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 JFN Center — Pôle Incubation. Tous droits réservés.</p>
+      <p>Conçu pour <a href="https://jfncenter.com" target="_blank">jfncenter.com</a> — Douala, Cameroun</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script src="jfn.js"></script>
+<script>
+(function () {
+  const root = document.documentElement;
+  const STORAGE = 'jfn-theme';
+  function getInitialTheme() {
+    const saved = localStorage.getItem(STORAGE);
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    localStorage.setItem(STORAGE, theme);
+  }
+  applyTheme(getInitialTheme());
+})();
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* Navbar scroll */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function () {
+    navbar.classList.toggle('scrolled', window.scrollY > 48);
+  }, { passive: true });
+
+  /* Burger */
+  const burger     = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function () {
+    const open = mobileMenu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mob-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      mobileMenu.classList.remove('open');
+      burger.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* Scroll Reveal */
+  const srEls = document.querySelectorAll('.sr');
+  const srObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        srObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  srEls.forEach(function (el) { srObs.observe(el); });
+
+  /* Smooth scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const offset = (navbar ? navbar.offsetHeight : 80) + 8;
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.scrollY - offset,
+        behavior: 'smooth'
+      });
+    });
+  });
+
+});
+</script>
+</body>
+</html>
