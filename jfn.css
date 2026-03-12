@@ -42,10 +42,7 @@
 
     /* Transitions */
     --transition: 0.28s ease;
-  }
 
-  /* ── THÈME CLAIR ───────────────────────────────────────────── */
-  [data-theme="light"] {
     --bg:           #FBF9F6;
     --bg-alt:       #F4EFE8;
     --bg-card:      #FFFFFF;
